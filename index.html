@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>소방시설관리사 학습 노트 — 초보자 완전 해설판</title>
+<style>
+  :root {
+    --primary: #1d4ed8;
+    --primary-dark: #1e3a8a;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --border: #cbd5e1;
+    --text: #0f172a;
+    --muted: #475569;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(180deg, #eff6ff 0%, #f1f5f9 45%, #e2e8f0 100%);
+    min-height: 100vh;
+    color: var(--text);
+    font-family: "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", "Noto Sans KR", -apple-system, sans-serif;
+    line-height: 1.6;
+    word-break: keep-all;
+  }
+  .container {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 40px 20px 60px;
+  }
+  .hero {
+    text-align: center;
+    background: #fff;
+    border: 2px solid var(--primary-dark);
+    border-radius: 14px;
+    padding: 32px 24px;
+    box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
+    margin-bottom: 28px;
+  }
+  .kicker {
+    display: inline-block;
+    background: #dbeafe;
+    color: var(--primary-dark);
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  h1 {
+    margin: 0 0 10px;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.3;
+  }
+  .subtitle {
+    margin: 0 auto;
+    max-width: 660px;
+    font-size: 14.5px;
+    color: var(--muted);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    margin-bottom: 26px;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(29, 78, 216, 0.14);
+    border-color: var(--primary);
+  }
+  .card-badge {
+    display: inline-block;
+    background: var(--primary-dark);
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+  }
+  .card-badge.admin {
+    background: #0f766e;
+  }
+  .card h2 {
+    margin: 0 0 8px;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--text);
+  }
+  .card p {
+    margin: 0 0 16px;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  .stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 18px;
+  }
+  .pill {
+    font-size: 11.5px;
+    font-weight: 700;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    color: #334155;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 10px 16px;
+    background: var(--primary);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: 8px;
+  }
+  .card:hover .cta {
+    background: var(--primary-dark);
+  }
+  .cta.admin {
+    background: #0f766e;
+  }
+  .card:hover .cta.admin {
+    background: #115e59;
+  }
+  .tips {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-left: 4px solid #16a34a;
+    border-radius: 10px;
+    padding: 18px 20px;
+    font-size: 13.2px;
+    color: #334155;
+  }
+  .tips h3 {
+    margin: 0 0 8px;
+    font-size: 15px;
+    color: #166534;
+  }
+  .tips ul {
+    margin: 0;
+    padding-left: 18px;
+  }
+  .tips li {
+    margin-bottom: 4px;
+  }
+  footer {
+    text-align: center;
+    margin-top: 28px;
+    font-size: 12px;
+    color: #64748b;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="kicker">2024년 소방시설관리사 2차 대비 · A4 인쇄 &amp; 웹 학습용</div>
+      <h1>소방시설관리사 초보자 완전 해설판</h1>
+      <p class="subtitle">
+        원본 암기노트의 <strong>앞글자 두문자 암기법</strong>을 그대로 보존하면서, 모든 문제마다 <strong>1:1 두문자 풀이 · 정식 문장 복원 · 쉬운 개념 해설</strong>을 추가한 학습 자료입니다.
+      </p>
+    </header>
+
+    <section class="grid">
+      <a class="card" href="./nftc.html">
+        <div>
+          <span class="card-badge">NFTC 101 ~ 609</span>
+          <h2>화재안전기술기준 (NFTC)</h2>
+          <p>소화기구, 옥내소화전, 스프링클러, 경보·피난·제연설비 및 특수장소(지하구·도로터널·공동주택·창고시설 등) 전체 기준과 그림·표 수록</p>
+          <div class="stats">
+            <span class="pill">총 39개 기준</span>
+            <span class="pill">336개 문제</span>
+            <span class="pill">표 12개 · 그림 13개</span>
+          </div>
+        </div>
+        <div class="cta">📘 화재안전기술기준 열기 →</div>
+      </a>
+
+      <a class="card" href="./admin.html">
+        <div>
+          <span class="card-badge admin">소방·건축 법령 &amp; 제품검사</span>
+          <h2>점검실무행정</h2>
+          <p>소방기본법, 공사업법, 화재예방법, 소방시설법(설치·행정처분·방염·자체점검), 위험물법, 다중이용업소법, 초고층특별법, 건축법, 제품검사 기술기준 수록</p>
+          <div class="stats">
+            <span class="pill">총 12개 분야</span>
+            <span class="pill">198개 문제</span>
+            <span class="pill">표 7개 수록</span>
+          </div>
+        </div>
+        <div class="cta admin">📗 점검실무행정 열기 →</div>
+      </a>
+    </section>
+
+    <section class="tips">
+      <h3>💡 학습 및 A4 인쇄 활용 팁</h3>
+      <ul>
+        <li><strong>자가 암기 테스트:</strong> 각 페이지 상단의 <code>💡 해설 숨기기</code> / <code>🏷️ 암기팁 숨기기</code> 버튼으로 해설을 가리고 복습할 수 있습니다.</li>
+        <li><strong>A4 인쇄 / PDF 저장:</strong> 상단의 <code>🖨️ A4 인쇄 / PDF 저장</code> 버튼(또는 <code>Ctrl + P</code>)을 누르고 <strong>배경 그래픽 켜기</strong>로 설정하면 노란색 암기 태그와 초록색 해설 박스가 선명하게 출력됩니다.</li>
+        <li><strong>상·하위 계층 구분:</strong> 동그라미 숫자(<code>①</code>) 아래 하위 설명은 <code>└</code>, 세부 목록은 <code>▸</code> 기호와 왼쪽 가이드선으로 한눈에 구분됩니다.</li>
+      </ul>
+    </section>
+
+    <footer>
+      fire_study2 · 2024년 6월 기준 정리본 기반 (시험 직전 최신 국가법령정보센터 개정사항 확인 권장)
+    </footer>
+  </div>
+</body>
+</html>
