@@ -1,0 +1,2594 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="paper">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>소방시설관리사 키보드 따라쓰기 — 화재안전기술기준 · 점검실무행정</title>
+<style>
+  :root,
+  [data-theme="paper"] {
+    --scaffold-bg: #f3efe4;
+    --card-bg: #fffdf7;
+    --paper-bg: #fffcf3;
+    --border: #e2dac8;
+    --highlight-bg: #f0ebdd;
+    --highlight-border: #b48a4e;
+    --text-primary: #231f1a;
+    --text-secondary: #575044;
+    --text-muted: #8c8272;
+    --accent: #1d4ed8;
+    --accent-hover: #1e40af;
+    --accent-soft: #e8eefb;
+    --admin-accent: #0f766e;
+    --admin-soft: #e6f4f1;
+    --success-text: #067647;
+    --success-soft: #e6f6ee;
+    --error-text: #b42318;
+    --error-bg: #fee4e2;
+    --warn-text: #b54708;
+    --warn-bg: #fef3c7;
+    --input-fill: #f9f6ec;
+    --mask-bg: #e5dec9;
+    --mask-text: #6b6253;
+    --shadow-sm: 0 2px 8px rgba(35, 31, 26, 0.06);
+    --shadow-md: 0 8px 24px rgba(35, 31, 26, 0.1);
+  }
+
+  [data-theme="light"] {
+    --scaffold-bg: #f4f6fa;
+    --card-bg: #ffffff;
+    --paper-bg: #fffdf8;
+    --border: #e2e8f0;
+    --highlight-bg: #eff6ff;
+    --highlight-border: #93c5fd;
+    --text-primary: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #64748b;
+    --accent: #1d4ed8;
+    --accent-hover: #1e40af;
+    --accent-soft: #dbeafe;
+    --admin-accent: #0f766e;
+    --admin-soft: #ccfbf1;
+    --success-text: #067647;
+    --success-soft: #ecfdf3;
+    --error-text: #b42318;
+    --error-bg: #fee4e2;
+    --warn-text: #b54708;
+    --warn-bg: #fef3c7;
+    --input-fill: #f8fafc;
+    --mask-bg: #e2e8f0;
+    --mask-text: #475569;
+    --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.09);
+  }
+
+  [data-theme="dark"] {
+    --scaffold-bg: #0f172a;
+    --card-bg: #1e293b;
+    --paper-bg: #172033;
+    --border: #334155;
+    --highlight-bg: #1e3a5f;
+    --highlight-border: #3b82f6;
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --accent: #60a5fa;
+    --accent-hover: #3b82f6;
+    --accent-soft: #1e3a5f;
+    --admin-accent: #2dd4bf;
+    --admin-soft: #134e4a;
+    --success-text: #34d399;
+    --success-soft: #064e3b;
+    --error-text: #fca5a5;
+    --error-bg: #7f1d1d;
+    --warn-text: #fcd34d;
+    --warn-bg: #78350f;
+    --input-fill: #0f172a;
+    --mask-bg: #334155;
+    --mask-text: #cbd5e1;
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.4);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: var(--scaffold-bg);
+    color: var(--text-primary);
+    font-family: "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.55;
+    word-break: keep-all;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button, input, select, textarea {
+    font-family: inherit;
+    color: inherit;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  /* ==================== HOME VIEW ==================== */
+  #homeView {
+    min-height: 100vh;
+    padding: 24px 20px 64px;
+  }
+
+  .home-container {
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+
+  .home-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .home-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .home-brand h1 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .brand-pill {
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .home-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--card-bg);
+    color: var(--text-primary);
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.15s, border-color 0.15s, transform 0.1s;
+  }
+
+  .btn:hover {
+    border-color: var(--accent);
+    background: var(--highlight-bg);
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+
+  .btn-primary:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+    color: #ffffff;
+  }
+
+  .btn-sm {
+    padding: 5px 11px;
+    font-size: 12.5px;
+    border-radius: 8px;
+  }
+
+  .btn-ghost {
+    background: transparent;
+    border-color: transparent;
+  }
+
+  .btn-ghost:hover {
+    background: var(--highlight-bg);
+    border-color: transparent;
+  }
+
+  /* Subject Tabs */
+  .subject-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .subject-tab {
+    text-align: left;
+    padding: 16px 18px;
+    border-radius: 14px;
+    border: 2px solid var(--border);
+    background: var(--card-bg);
+    cursor: pointer;
+    transition: border-color 0.15s, box-shadow 0.15s, transform 0.12s;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .subject-tab:hover {
+    transform: translateY(-1px);
+    border-color: var(--accent);
+  }
+
+  .subject-tab.active {
+    border-color: var(--accent);
+    background: var(--highlight-bg);
+    box-shadow: var(--shadow-md);
+  }
+
+  .subject-tab.admin.active {
+    border-color: var(--admin-accent);
+  }
+
+  .subject-tab-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 16.5px;
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+
+  .subject-tab-meta {
+    font-size: 12.5px;
+    color: var(--text-secondary);
+  }
+
+  /* Summary Dashboard Card */
+  .hero-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px 22px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .hero-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .hero-title-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .cycle-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--success-soft);
+    color: var(--success-text);
+  }
+
+  .hero-headline {
+    font-size: 19px;
+    font-weight: 800;
+    margin: 0;
+  }
+
+  .hero-sub {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin: 0;
+  }
+
+  .resume-btn {
+    padding: 12px 22px;
+    font-size: 15px;
+    border-radius: 12px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 9px;
+    border-radius: 999px;
+    background: var(--border);
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .stat-box {
+    background: var(--paper-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 14px;
+  }
+
+  .stat-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 2px;
+  }
+
+  .stat-value {
+    font-size: 16px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Chapter Filter & Grid */
+  .section-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .section-bar h2 {
+    margin: 0;
+    font-size: 16.5px;
+    font-weight: 800;
+  }
+
+  .search-input {
+    width: 280px;
+    max-width: 100%;
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--card-bg);
+    font-size: 13.5px;
+    outline: none;
+  }
+
+  .search-input:focus {
+    border-color: var(--accent);
+  }
+
+  .chapter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 12px;
+    margin-bottom: 26px;
+  }
+
+  .chapter-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 15px 16px;
+    cursor: pointer;
+    transition: border-color 0.15s, transform 0.12s, box-shadow 0.15s;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .chapter-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .chapter-card.is-last {
+    border-color: var(--highlight-border);
+    background: var(--highlight-bg);
+  }
+
+  .chapter-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .chapter-badge {
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 2px 9px;
+    border-radius: 6px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .chapter-badge.admin {
+    background: var(--admin-soft);
+    color: var(--admin-accent);
+  }
+
+  .chapter-pct {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .chapter-pct.done {
+    color: var(--success-text);
+  }
+
+  .chapter-title {
+    font-size: 14.5px;
+    font-weight: 800;
+    line-height: 1.4;
+  }
+
+  .chapter-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .mini-bar {
+    height: 5px;
+    border-radius: 999px;
+    background: var(--border);
+    overflow: hidden;
+  }
+
+  .mini-bar-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 999px;
+  }
+
+  .mini-bar-fill.done {
+    background: var(--success-text);
+  }
+
+  /* Recent Sessions */
+  .recent-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+
+  .recent-card h3 {
+    margin: 0 0 10px;
+    font-size: 14.5px;
+    font-weight: 800;
+  }
+
+  .recent-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+
+  .recent-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    background: var(--paper-bg);
+    border: 1px solid var(--border);
+  }
+
+  /* ==================== STUDY VIEW ==================== */
+  #studyView {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  .study-topbar {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .study-divider {
+    width: 1px;
+    height: 18px;
+    background: var(--border);
+    margin: 0 2px;
+  }
+
+  .study-select {
+    max-width: 340px;
+    min-width: 160px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--paper-bg);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    outline: none;
+  }
+
+  .study-select:focus {
+    border-color: var(--accent);
+  }
+
+  .sentence-type-pill {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .sentence-type-pill.is-q {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .sentence-type-pill.is-a {
+    background: var(--success-soft);
+    color: var(--success-text);
+  }
+
+  .spacer {
+    flex: 1 1 auto;
+  }
+
+  .study-meta-text {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .timer-pill {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+    padding: 4px 9px;
+    border-radius: 8px;
+    background: var(--paper-bg);
+    border: 1px solid var(--border);
+  }
+
+  .toggle-btn {
+    padding: 5px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--paper-bg);
+    color: var(--text-secondary);
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .toggle-btn.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .study-progress-line {
+    flex: 0 0 3px;
+    background: var(--border);
+  }
+
+  .study-progress-line-fill {
+    height: 100%;
+    background: var(--accent);
+    transition: width 0.2s ease;
+  }
+
+  .study-body {
+    flex: 1 1 auto;
+    display: flex;
+    min-height: 0;
+    gap: 14px;
+    padding: 12px 16px 14px;
+    max-width: 1440px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .workspace-col {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 0;
+  }
+
+  /* Tier 1: Full Question Context */
+  .tier-context {
+    flex: 3 1 0;
+    min-height: 120px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .tier-context-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 14px;
+    border-bottom: 1px solid var(--border);
+    background: var(--paper-bg);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .mnemonic-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 9px;
+    border-radius: 6px;
+    background: var(--warn-bg);
+    color: var(--warn-text);
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  .sentence-list {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .sentence-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 7px 11px;
+    border-radius: 10px;
+    cursor: pointer;
+    border-left: 4px solid transparent;
+    transition: background 0.12s;
+  }
+
+  .sentence-row:hover {
+    background: var(--paper-bg);
+  }
+
+  .sentence-row.current {
+    background: var(--highlight-bg);
+    border-left-color: var(--accent);
+  }
+
+  .sentence-idx {
+    flex: 0 0 24px;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--text-muted);
+    padding-top: 2px;
+  }
+
+  .sentence-row.current .sentence-idx {
+    color: var(--accent);
+  }
+
+  .sentence-row.done .sentence-idx {
+    color: var(--success-text);
+  }
+
+  .sentence-text {
+    flex: 1 1 auto;
+    color: var(--text-secondary);
+    line-height: 1.48;
+  }
+
+  .sentence-row.current .sentence-text {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  .sentence-row.done:not(.current) .sentence-text {
+    color: var(--text-muted);
+  }
+
+  /* Tier 2: Current Target Line */
+  .tier-target {
+    flex: 0 0 auto;
+    max-height: 170px;
+    background: var(--card-bg);
+    border: 2px solid var(--highlight-border);
+    border-radius: 16px;
+    padding: 12px 18px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .tier-target-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  .tier-target-label {
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .peek-hint {
+    color: var(--text-muted);
+    font-weight: 700;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .peek-hint.active {
+    color: var(--accent);
+  }
+
+  .target-display {
+    overflow-y: auto;
+    font-weight: 700;
+    line-height: 1.55;
+    letter-spacing: -0.01em;
+    user-select: none;
+  }
+
+  .ch-ok {
+    color: var(--success-text);
+  }
+
+  .ch-err {
+    color: var(--error-text);
+    background: var(--error-bg);
+    border-radius: 3px;
+  }
+
+  .ch-composing {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .ch-rest {
+    color: var(--text-muted);
+  }
+
+  .mask-chip {
+    display: inline-block;
+    margin: 0 2px;
+    padding: 0 7px;
+    border-radius: 6px;
+    background: var(--mask-bg);
+    color: var(--mask-text);
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  /* Tier 3: Keyboard Input Area */
+  .tier-input {
+    flex: 3.2 1 0;
+    min-height: 160px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .input-status-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 14px;
+    background: var(--paper-bg);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .metrics-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .metric-pill {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .metric-pill.good {
+    background: var(--success-soft);
+    color: var(--success-text);
+  }
+
+  .metric-pill.warn {
+    background: var(--warn-bg);
+    color: var(--warn-text);
+  }
+
+  .metric-pill.complete {
+    background: var(--success-text);
+    color: #ffffff;
+  }
+
+  .input-options-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .chip-toggle {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--card-bg);
+    color: var(--text-secondary);
+    cursor: pointer;
+  }
+
+  .chip-toggle.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .textarea-wrap {
+    flex: 1 1 auto;
+    padding: 12px 14px 8px;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  #typingInput {
+    flex: 1 1 auto;
+    width: 100%;
+    resize: none;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    background: var(--input-fill);
+    padding: 13px 15px;
+    line-height: 1.55;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+
+  #typingInput:focus {
+    border-color: var(--accent);
+  }
+
+  #typingInput.matched {
+    border-color: var(--success-text);
+  }
+
+  .input-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 14px 11px;
+  }
+
+  .shortcut-hint {
+    font-size: 11.5px;
+    color: var(--text-muted);
+  }
+
+  .shortcut-hint kbd {
+    display: inline-block;
+    padding: 1px 5px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    background: var(--paper-bg);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-secondary);
+  }
+
+  .nav-buttons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Collapsible Explanation Side Panel */
+  .explain-panel {
+    flex: 0 0 360px;
+    max-width: 38%;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .explain-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    background: var(--success-soft);
+    color: var(--success-text);
+    font-size: 13.5px;
+    font-weight: 800;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .explain-panel-body {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: 14px;
+    font-size: 13px;
+    line-height: 1.62;
+    color: var(--text-secondary);
+  }
+
+  .explain-panel-body strong,
+  .explain-panel-body b {
+    color: var(--text-primary);
+  }
+
+  .explain-panel-body code {
+    background: var(--warn-bg);
+    color: var(--warn-text);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-weight: 700;
+  }
+
+  .explain-panel-body .full-rewrite {
+    margin: 10px 0;
+    padding: 9px 11px;
+    background: var(--paper-bg);
+    border: 1px dashed var(--success-text);
+    border-radius: 8px;
+  }
+
+  .explain-panel-body .mnemonic-decode,
+  .explain-panel-body .beginner-note {
+    margin-bottom: 10px;
+  }
+
+  .explain-panel-body .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0;
+    font-size: 11.8px;
+  }
+
+  .explain-panel-body .data-table th,
+  .explain-panel-body .data-table td {
+    border: 1px solid var(--border);
+    padding: 5px 6px;
+    text-align: left;
+  }
+
+  .explain-panel-body .data-table th {
+    background: var(--paper-bg);
+    color: var(--text-primary);
+  }
+
+  /* ==================== MODAL ==================== */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 200;
+  }
+
+  .modal-card {
+    width: 500px;
+    max-width: 100%;
+    max-height: 88vh;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: var(--shadow-md);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .modal-header h3 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+  }
+
+  .modal-body {
+    padding: 16px 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .modal-footer {
+    padding: 12px 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  .segmented {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    background: var(--paper-bg);
+    padding: 4px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+
+  .segmented button {
+    padding: 7px 10px;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--text-secondary);
+  }
+
+  .segmented button.active {
+    background: var(--accent);
+    color: #ffffff;
+  }
+
+  .setting-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .setting-label {
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+
+  .setting-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .switch {
+    position: relative;
+    width: 44px;
+    height: 24px;
+    flex: 0 0 44px;
+  }
+
+  .switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  .slider {
+    position: absolute;
+    inset: 0;
+    background: var(--border);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.18s;
+  }
+
+  .slider::before {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    left: 3px;
+    top: 3px;
+    background: #ffffff;
+    border-radius: 50%;
+    transition: transform 0.18s;
+  }
+
+  .switch input:checked + .slider {
+    background: var(--accent);
+  }
+
+  .switch input:checked + .slider::before {
+    transform: translateX(20px);
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--text-primary);
+    color: var(--card-bg);
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 700;
+    box-shadow: var(--shadow-md);
+    z-index: 300;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+
+  .toast.show {
+    opacity: 1;
+  }
+
+  @media (max-width: 900px) {
+    .stats-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .subject-tabs {
+      grid-template-columns: 1fr;
+    }
+    .study-body {
+      flex-direction: column;
+    }
+    .explain-panel {
+      flex: 0 0 220px;
+      max-width: 100%;
+    }
+    .study-meta-text {
+      display: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== HOME VIEW ==================== -->
+<div id="homeView">
+  <div class="home-container">
+    <header class="home-topbar">
+      <div class="home-brand">
+        <h1>✍️ 소방시설관리사 키보드 따라쓰기</h1>
+        <span class="brand-pill">노트북 웹 전용</span>
+      </div>
+      <div class="home-actions">
+        <a class="btn btn-sm" href="./index.html">📘 해설판 홈</a>
+        <button class="btn btn-sm" id="btnHomeSettings">⚙️ 설정</button>
+      </div>
+    </header>
+
+    <section class="subject-tabs" id="subjectTabs"></section>
+
+    <section class="hero-card" id="heroCard"></section>
+
+    <section class="section-bar">
+      <h2 id="chapterListHeading">챕터 선택</h2>
+      <input type="search" id="chapterSearch" class="search-input" placeholder="기준·법령명 또는 문제 검색...">
+    </section>
+
+    <section class="chapter-grid" id="chapterGrid"></section>
+
+    <section class="recent-card" id="recentCard">
+      <h3>🕒 최근 학습 기록</h3>
+      <div class="recent-list" id="recentList"></div>
+    </section>
+  </div>
+</div>
+
+<!-- ==================== STUDY VIEW ==================== -->
+<div id="studyView" class="hidden">
+  <header class="study-topbar">
+    <button class="btn btn-sm btn-ghost" id="btnExitStudy">← 홈</button>
+    <div class="study-divider"></div>
+    <select id="chapterJumpSelect" class="study-select" title="챕터 이동"></select>
+    <select id="questionJumpSelect" class="study-select" title="문제 이동"></select>
+    <span id="sentenceTypePill" class="sentence-type-pill is-q">문제</span>
+    <div class="spacer"></div>
+    <span id="remainingSentencesText" class="study-meta-text">남은 0문장</span>
+    <span id="sessionTimerText" class="timer-pill">00:00</span>
+    <button class="toggle-btn" id="btnQuickMask" title="핵심 수치·단위 가리기 (Alt+M)">🔢 수치 가림</button>
+    <button class="toggle-btn" id="btnToggleExplain" title="초보자 해설 &amp; 암기풀이 (Alt+H)">💡 해설</button>
+    <button class="toggle-btn" id="btnStudySettings" title="학습 설정">⚙️</button>
+  </header>
+
+  <div class="study-progress-line">
+    <div class="study-progress-line-fill" id="studyProgressFill" style="width:0%"></div>
+  </div>
+
+  <main class="study-body">
+    <div class="workspace-col">
+      <!-- Tier 1: Full Question Context -->
+      <section class="tier-context">
+        <div class="tier-context-header">
+          <span id="contextHeaderLabel">현재 문항 전체 (클릭하여 줄 이동)</span>
+          <div id="contextBadges" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"></div>
+        </div>
+        <div class="sentence-list" id="sentenceList"></div>
+      </section>
+
+      <!-- Tier 2: Current Target Line -->
+      <section class="tier-target" id="tierTarget">
+        <div class="tier-target-top">
+          <div class="tier-target-label">
+            <span id="targetLineLabel">지금 따라 쓸 문장</span>
+            <span id="targetInlineMnemonic" class="mnemonic-badge hidden"></span>
+          </div>
+          <span id="targetRightHint" class="peek-hint">1 / 1</span>
+        </div>
+        <div class="target-display" id="targetDisplay"></div>
+      </section>
+
+      <!-- Tier 3: Keyboard Practice Input -->
+      <section class="tier-input">
+        <div class="input-status-bar">
+          <div class="metrics-group">
+            <span class="metric-pill" id="metricProgress">진행 0%</span>
+            <span class="metric-pill good" id="metricAccuracy">정확도 100%</span>
+            <span class="metric-pill complete hidden" id="metricComplete">일치 완료!</span>
+          </div>
+          <div class="input-options-group">
+            <button class="chip-toggle" id="chipFlexible">띄어쓰기·단위 유연채점</button>
+            <button class="chip-toggle" id="chipAutoAdvance">일치 시 자동 넘김</button>
+            <button class="btn btn-sm" id="btnClearInput" title="입력 지우기 (Esc)">지우기</button>
+          </div>
+        </div>
+        <div class="textarea-wrap">
+          <textarea
+            id="typingInput"
+            placeholder="위 문장을 키보드로 그대로 따라 입력하세요..."
+            spellcheck="false"
+            autocomplete="off"
+          ></textarea>
+        </div>
+        <div class="input-footer">
+          <div class="shortcut-hint">
+            <kbd>Enter</kbd> 완료 후 다음 · <kbd>Esc</kbd> 지우기 · <kbd>Alt</kbd>+<kbd>←</kbd>/<kbd>→</kbd> 줄 이동 · <kbd>Alt</kbd>+<kbd>H</kbd> 해설 · <kbd>Alt</kbd>+<kbd>M</kbd> 수치 확인
+          </div>
+          <div class="nav-buttons">
+            <button class="btn btn-sm" id="btnPrevLine">← 이전</button>
+            <button class="btn btn-sm" id="btnSkipLine">건너뛰기</button>
+            <button class="btn btn-sm btn-primary" id="btnCompleteNext">완료 후 다음 →</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Optional Right Panel: Beginner Explanation & Tables -->
+    <aside class="explain-panel hidden" id="explainPanel">
+      <div class="explain-panel-header">
+        <span>💡 초보자 해설 &amp; 암기 풀이</span>
+        <button class="btn btn-sm btn-ghost" id="btnCloseExplain" style="padding:2px 8px;">✕</button>
+      </div>
+      <div class="explain-panel-body" id="explainPanelBody"></div>
+    </aside>
+  </main>
+</div>
+
+<!-- ==================== SETTINGS MODAL ==================== -->
+<div class="modal-backdrop hidden" id="settingsModal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3>⚙️ 학습 설정</h3>
+      <button class="btn btn-sm btn-ghost" id="btnCloseSettings">✕</button>
+    </div>
+    <div class="modal-body">
+      <div>
+        <div class="setting-label" style="margin-bottom:6px;">화면 테마</div>
+        <div class="segmented" id="themeSegmented">
+          <button data-theme-opt="paper">종이 미색</button>
+          <button data-theme-opt="light">라이트</button>
+          <button data-theme-opt="dark">다크</button>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <div class="setting-label">핵심 수치·단위 가리기 (암기 강화)</div>
+          <div class="setting-desc">20 m2, 100 L, 65mm, 20분 등 핵심 수치를 가립니다. (클릭/Alt+M 확인)</div>
+        </div>
+        <label class="switch"><input type="checkbox" id="optMaskNumbers"><span class="slider"></span></label>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <div class="setting-label">키보드 일치 시 자동 다음 문장 넘김</div>
+          <div class="setting-desc">정확히 입력하면 0.4초 뒤 자동으로 다음 줄로 넘어갑니다.</div>
+        </div>
+        <label class="switch"><input type="checkbox" id="optAutoAdvance"><span class="slider"></span></label>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <div class="setting-label">키보드 띄어쓰기·단위 유연 채점</div>
+          <div class="setting-desc">공백, 쉼표·가운뎃점, m²↔m2 차이를 유연하게 인정합니다.</div>
+        </div>
+        <label class="switch"><input type="checkbox" id="optFlexible"><span class="slider"></span></label>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <div class="setting-label">두문자 암기팁 태그 표시</div>
+          <div class="setting-desc">문제·문장의 노란색 앞글자 암기팁을 화면에 표시합니다.</div>
+        </div>
+        <label class="switch"><input type="checkbox" id="optShowMnemonic"><span class="slider"></span></label>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="setting-row">
+        <div class="setting-label">제시문 글자 크기</div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button class="btn btn-sm" id="btnFontDown">−</button>
+          <span id="fontScaleLabel" style="min-width:44px;text-align:center;font-weight:800;">100%</span>
+          <button class="btn btn-sm" id="btnFontUp">+</button>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="setting-row">
+        <div>
+          <div class="setting-label" id="newCycleTitle">새 회독 시작</div>
+          <div class="setting-desc">현재 과목의 완료 체크를 초기화하고 다음 회독을 시작합니다.</div>
+        </div>
+        <button class="btn btn-sm" id="btnNewCycle">초기화</button>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <div class="setting-label">학습 기록 백업 / 복원</div>
+          <div class="setting-desc">다른 브라우저나 노트북으로 진도를 옮길 때 사용하세요.</div>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-sm" id="btnExportState">내보내기</button>
+          <button class="btn btn-sm" id="btnImportState">불러오기</button>
+          <input type="file" id="importFileInput" accept="application/json" class="hidden">
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-primary" id="btnSaveCloseSettings">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="./study-data.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  const STORAGE_KEY = 'fire_study2_typing_state_v1';
+  const KEY_NUMERIC_REGEX = /\d[\d,.]*\s*(?:m2|m3|m²|m³|㎡|㎥|mm|cm|km|m|L\/min|L|MPa|kPa|kg|dB|Hz|도|℃|%|분|초|시간|일|개월|년|개|배|층|명|단위|미터|센티미터|밀리미터|만원|원|제곱미터|세제곱미터)(?![a-zA-Z가-힣])/g;
+
+  const DATA = window.FIRE_STUDY_DATA;
+  if (!DATA || !Array.isArray(DATA.subjects)) {
+    document.body.innerHTML = '<div style="padding:40px;text-align:center;">study-data.js 데이터를 불러오지 못했습니다.</div>';
+    return;
+  }
+
+  function defaultState() {
+    return {
+      selectedSubjectId: DATA.subjects[0].id,
+      theme: 'paper',
+      fontScale: 1.0,
+      maskKeyNumbers: false,
+      autoAdvance: true,
+      flexibleCheck: true,
+      showMnemonic: true,
+      showExplainPanel: false,
+      cycleBySubject: { nftc: 1, admin: 1 },
+      completedIds: [],
+      cursorBySubject: {}, // { [subjectId]: { chapterIdx, questionIdx, sentenceIdx } }
+      cursorByChapter: {}, // { [subjectId + ':' + chapterId]: { questionIdx, sentenceIdx } }
+      totalStudySeconds: 0,
+      dailyStudySeconds: {},
+      dailyWrittenCounts: {},
+      lastStudiedAtIso: null,
+      recentSessions: [],
+    };
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return defaultState();
+      const parsed = JSON.parse(raw);
+      return Object.assign(defaultState(), parsed);
+    } catch (_) {
+      return defaultState();
+    }
+  }
+
+  let state = loadState();
+  let completedSet = new Set(state.completedIds || []);
+
+  // Active study session state
+  let inStudy = false;
+  let curSubjectIdx = 0;
+  let curChapterIdx = 0;
+  let curQuestionIdx = 0;
+  let curSentenceIdx = 0;
+  let peekingMasked = false;
+  let isComposing = false;
+  let sessionSeconds = 0;
+  let sessionWritten = 0;
+  let sessionTimerId = null;
+  let autoAdvanceTimerId = null;
+
+  function saveState() {
+    state.completedIds = Array.from(completedSet);
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (_) {}
+  }
+
+  function todayKey(d = new Date()) {
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+
+  function formatDuration(sec) {
+    if (!sec || sec <= 0) return '0분';
+    const h = Math.floor(sec / 3600);
+    const m = Math.floor((sec % 3600) / 60);
+    const s = sec % 60;
+    if (h > 0) return `${h}시간 ${m}분`;
+    if (m > 0) return `${m}분`;
+    return `${s}초`;
+  }
+
+  function formatTimer(sec) {
+    const m = String(Math.floor(sec / 60)).padStart(2, '0');
+    const s = String(sec % 60).padStart(2, '0');
+    return `${m}:${s}`;
+  }
+
+  function formatShortDateTime(iso) {
+    if (!iso) return '아직 기록 없음';
+    const d = new Date(iso);
+    if (isNaN(d.getTime())) return '아직 기록 없음';
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    const dd = String(d.getDate()).padStart(2, '0');
+    const hh = String(d.getHours()).padStart(2, '0');
+    const mi = String(d.getMinutes()).padStart(2, '0');
+    return `${d.getFullYear()}.${mm}.${dd} ${hh}:${mi}`;
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(el._tid);
+    el._tid = setTimeout(() => el.classList.remove('show'), 2200);
+  }
+
+  function applyThemeAndFont() {
+    document.documentElement.setAttribute('data-theme', state.theme || 'paper');
+    const scale = Math.max(0.85, Math.min(1.35, state.fontScale || 1.0));
+    state.fontScale = scale;
+    const targetDisp = document.getElementById('targetDisplay');
+    const typingInput = document.getElementById('typingInput');
+    if (targetDisp) targetDisp.style.fontSize = `${(20 * scale).toFixed(1)}px`;
+    if (typingInput) typingInput.style.fontSize = `${(18.5 * scale).toFixed(1)}px`;
+    document.getElementById('fontScaleLabel').textContent = `${Math.round(scale * 100)}%`;
+  }
+
+  // ==================== TEXT MATCHING ====================
+  function normalizeFlexible(text) {
+    return (text || '')
+      .replace(/²/g, '2')
+      .replace(/³/g, '3')
+      .replace(/㎡/g, 'm2')
+      .replace(/㎥/g, 'm3')
+      .replace(/[·ㆍ,]/g, '')
+      .replace(/[「」『』"'“”‘’]/g, '')
+      .replace(/\s+/g, '')
+      .toLowerCase();
+  }
+
+  function evaluateTyping(target, typed, flexible) {
+    const t = flexible ? normalizeFlexible(target) : (target || '').trim();
+    const u = flexible ? normalizeFlexible(typed) : (typed || '').trim();
+    if (!t) return { accuracy: 1, progress: 1, isComplete: true };
+    if (!u) return { accuracy: 1, progress: 0, isComplete: false };
+    const minLen = Math.min(u.length, t.length);
+    let matched = 0;
+    for (let i = 0; i < minLen; i++) {
+      if (u[i] === t[i]) matched++;
+    }
+    return {
+      accuracy: matched / u.length,
+      progress: Math.min(1, u.length / t.length),
+      isComplete: u === t,
+    };
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function hasKeyNumbers(text) {
+    KEY_NUMERIC_REGEX.lastIndex = 0;
+    return KEY_NUMERIC_REGEX.test(text);
+  }
+
+  function getMaskedIndexSet(text) {
+    const set = new Set();
+    KEY_NUMERIC_REGEX.lastIndex = 0;
+    let m;
+    while ((m = KEY_NUMERIC_REGEX.exec(text)) !== null) {
+      for (let i = m.index; i < m.index + m[0].length; i++) {
+        set.add(i);
+      }
+    }
+    return set;
+  }
+
+  function renderMaskedHtml(text) {
+    KEY_NUMERIC_REGEX.lastIndex = 0;
+    let out = '';
+    let cursor = 0;
+    let m;
+    while ((m = KEY_NUMERIC_REGEX.exec(text)) !== null) {
+      if (m.index > cursor) {
+        out += escapeHtml(text.slice(cursor, m.index));
+      }
+      out += `<span class="mask-chip" title="클릭하여 확인">?</span>`;
+      cursor = m.index + m[0].length;
+    }
+    if (cursor < text.length) {
+      out += escapeHtml(text.slice(cursor));
+    }
+    return out;
+  }
+
+  function renderTargetDiffHtml(target, typed, shouldMask, flexible) {
+    if (!typed) {
+      return shouldMask ? renderMaskedHtml(target) : escapeHtml(target);
+    }
+
+    const maskedIndices = shouldMask ? getMaskedIndexSet(target) : new Set();
+    const tChars = Array.from(target);
+    const uChars = Array.from(typed);
+
+    // Build flexible alignment when flexibleCheck is enabled so skipping spaces doesn't shift everything red
+    if (flexible) {
+      let ui = 0;
+      let html = '';
+      for (let ti = 0; ti < tChars.length; ti++) {
+        const tc = tChars[ti];
+        const nt = normalizeFlexible(tc);
+        if (!nt) {
+          // Skippable punctuation/space in flexible mode
+          if (ui < uChars.length && normalizeFlexible(uChars[ui]) === '') {
+            ui++;
+          }
+          const cls = ui < uChars.length ? 'ch-ok' : 'ch-rest';
+          html += `<span class="${cls}">${escapeHtml(tc)}</span>`;
+          continue;
+        }
+        // Advance ui past any skippable chars typed by user
+        while (ui < uChars.length && normalizeFlexible(uChars[ui]) === '') {
+          ui++;
+        }
+        if (ui >= uChars.length) {
+          if (maskedIndices.has(ti)) {
+            html += `<span class="mask-chip">■</span>`;
+          } else {
+            html += `<span class="ch-rest">${escapeHtml(tc)}</span>`;
+          }
+        } else {
+          const uc = uChars[ui];
+          const isLastTyped = ui === uChars.length - 1;
+          const ok = nt === normalizeFlexible(uc);
+          ui++;
+          if (ok) {
+            html += `<span class="ch-ok">${escapeHtml(tc)}</span>`;
+          } else if (isComposing && isLastTyped) {
+            html += `<span class="ch-composing">${maskedIndices.has(ti) ? '?' : escapeHtml(tc)}</span>`;
+          } else {
+            html += `<span class="ch-err">${maskedIndices.has(ti) ? '?' : escapeHtml(tc)}</span>`;
+          }
+        }
+      }
+      return html;
+    }
+
+    // Strict char-by-char mode
+    let html = '';
+    for (let i = 0; i < tChars.length; i++) {
+      const tc = tChars[i];
+      if (i >= uChars.length) {
+        if (maskedIndices.has(i)) {
+          html += `<span class="mask-chip">■</span>`;
+        } else {
+          html += `<span class="ch-rest">${escapeHtml(tc)}</span>`;
+        }
+      } else {
+        const uc = uChars[i];
+        const isLastTyped = i === uChars.length - 1;
+        if (tc === uc) {
+          html += `<span class="ch-ok">${escapeHtml(tc)}</span>`;
+        } else if (isComposing && isLastTyped) {
+          html += `<span class="ch-composing">${maskedIndices.has(i) ? '?' : escapeHtml(tc)}</span>`;
+        } else {
+          html += `<span class="ch-err">${maskedIndices.has(i) ? '?' : escapeHtml(tc)}</span>`;
+        }
+      }
+    }
+    return html;
+  }
+
+  // ==================== DATA HELPERS ====================
+  function getSubject(idxOrId) {
+    if (typeof idxOrId === 'number') return DATA.subjects[idxOrId] || DATA.subjects[0];
+    return DATA.subjects.find(s => s.id === idxOrId) || DATA.subjects[0];
+  }
+
+  function countChapterStats(ch) {
+    let totalS = 0, doneS = 0, doneQ = 0;
+    for (const q of ch.questions) {
+      totalS += q.sentences.length;
+      let qDone = q.sentences.length > 0;
+      for (const s of q.sentences) {
+        if (completedSet.has(s.id)) doneS++;
+        else qDone = false;
+      }
+      if (qDone) doneQ++;
+    }
+    return { totalQ: ch.questions.length, doneQ, totalS, doneS };
+  }
+
+  function countSubjectStats(subj) {
+    let totalQ = 0, doneQ = 0, totalS = 0, doneS = 0;
+    for (const ch of subj.chapters) {
+      const st = countChapterStats(ch);
+      totalQ += st.totalQ;
+      doneQ += st.doneQ;
+      totalS += st.totalS;
+      doneS += st.doneS;
+    }
+    return { totalQ, doneQ, totalS, doneS };
+  }
+
+  // ==================== RENDER HOME ====================
+  function renderHome() {
+    const subj = getSubject(state.selectedSubjectId);
+    const isAdmin = subj.id === 'admin';
+
+    // Subject Tabs
+    const tabsEl = document.getElementById('subjectTabs');
+    tabsEl.innerHTML = DATA.subjects.map(s => {
+      const st = countSubjectStats(s);
+      const pct = st.totalS ? Math.round((st.doneS / st.totalS) * 100) : 0;
+      const active = s.id === subj.id ? 'active' : '';
+      const cls = s.id === 'admin' ? 'admin' : '';
+      const icon = s.id === 'admin' ? '📗' : '📘';
+      return `
+        <button class="subject-tab ${cls} ${active}" data-subj-id="${s.id}">
+          <div class="subject-tab-title">
+            <span>${icon} ${escapeHtml(s.title)}</span>
+            <span class="chapter-pct ${pct === 100 ? 'done' : ''}">${pct}%</span>
+          </div>
+          <div class="subject-tab-meta">${s.chapterCount}개 분야 · ${s.questionCount}문제 · ${s.sentenceCount.toLocaleString()}문장</div>
+        </button>
+      `;
+    }).join('');
+
+    tabsEl.querySelectorAll('.subject-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.selectedSubjectId = btn.dataset.subjId;
+        saveState();
+        renderHome();
+      });
+    });
+
+    // Hero Card
+    const st = countSubjectStats(subj);
+    const pct = st.totalS ? Math.round((st.doneS / st.totalS) * 100) : 0;
+    const cycle = (state.cycleBySubject && state.cycleBySubject[subj.id]) || 1;
+    const cursor = (state.cursorBySubject && state.cursorBySubject[subj.id]) || { chapterIdx: 0, questionIdx: 0, sentenceIdx: 0 };
+    const lastCh = subj.chapters[cursor.chapterIdx] || subj.chapters[0];
+    const lastQ = lastCh && (lastCh.questions[cursor.questionIdx] || lastCh.questions[0]);
+    const today = todayKey();
+    const todayWritten = (state.dailyWrittenCounts && state.dailyWrittenCounts[today]) || 0;
+    const todaySec = (state.dailyStudySeconds && state.dailyStudySeconds[today]) || 0;
+
+    document.getElementById('heroCard').innerHTML = `
+      <div class="hero-top">
+        <div class="hero-title-wrap">
+          <span class="cycle-badge">${cycle}회독 진행 중 · ${pct}%</span>
+          <h2 class="hero-headline">${escapeHtml(subj.title)}</h2>
+          <p class="hero-sub">최근 위치: <strong>${escapeHtml(lastCh.badge || '')} ${escapeHtml(lastCh.title)}</strong> · ${lastQ ? escapeHtml(lastQ.num) + '번' : ''}</p>
+        </div>
+        <button class="btn btn-primary resume-btn" id="btnResumeStudy">✍️ 이어서 따라쓰기 →</button>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" style="width:${pct}%;${isAdmin ? 'background:var(--admin-accent);' : ''}"></div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">완료 문항 / 문장</div>
+          <div class="stat-value">${st.doneQ}/${st.totalQ}문제 · ${st.doneS}줄</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">오늘 쓴 문장</div>
+          <div class="stat-value">${todayWritten}문장</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">오늘 / 누적 학습시간</div>
+          <div class="stat-value">${formatDuration(todaySec)} / ${formatDuration(state.totalStudySeconds)}</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">마지막 학습</div>
+          <div class="stat-value" style="font-size:13.5px;">${formatShortDateTime(state.lastStudiedAtIso)}</div>
+        </div>
+      </div>
+    `;
+
+    document.getElementById('btnResumeStudy').addEventListener('click', () => {
+      openStudy(subj.id, cursor.chapterIdx || 0, cursor.questionIdx || 0, cursor.sentenceIdx || 0);
+    });
+
+    // Chapters Grid
+    document.getElementById('chapterListHeading').textContent =
+      `${subj.title} — 전체 ${subj.chapterCount}개 챕터`;
+
+    renderChapterGrid();
+    renderRecentSessions();
+  }
+
+  function renderChapterGrid() {
+    const subj = getSubject(state.selectedSubjectId);
+    const isAdmin = subj.id === 'admin';
+    const qFilter = (document.getElementById('chapterSearch').value || '').trim().toLowerCase();
+    const cursor = (state.cursorBySubject && state.cursorBySubject[subj.id]) || { chapterIdx: 0 };
+
+    const grid = document.getElementById('chapterGrid');
+    const items = [];
+
+    subj.chapters.forEach((ch, idx) => {
+      if (qFilter) {
+        const hay = `${ch.badge} ${ch.title} ${ch.questions.map(q => q.title).join(' ')}`.toLowerCase();
+        if (!hay.includes(qFilter)) return;
+      }
+      const st = countChapterStats(ch);
+      const pct = st.totalS ? Math.round((st.doneS / st.totalS) * 100) : 0;
+      const isLast = idx === (cursor.chapterIdx || 0);
+      items.push(`
+        <div class="chapter-card ${isLast ? 'is-last' : ''}" data-ch-idx="${idx}">
+          <div>
+            <div class="chapter-card-top">
+              <span class="chapter-badge ${isAdmin ? 'admin' : ''}">${escapeHtml(ch.badge || (idx + 1) + '장')}</span>
+              <span class="chapter-pct ${pct === 100 ? 'done' : ''}">${pct === 100 ? '✓ 완료' : pct + '%'}</span>
+            </div>
+            <div class="chapter-title" style="margin-top:8px;">${escapeHtml(ch.title)}</div>
+          </div>
+          <div>
+            <div class="chapter-meta" style="margin-bottom:6px;">
+              <span>${st.doneQ} / ${st.totalQ}문제 (${st.doneS}/${st.totalS}줄)</span>
+              <span>${isLast ? '최근 학습' : '시작하기 →'}</span>
+            </div>
+            <div class="mini-bar">
+              <div class="mini-bar-fill ${pct === 100 ? 'done' : ''}" style="width:${pct}%;${isAdmin && pct < 100 ? 'background:var(--admin-accent);' : ''}"></div>
+            </div>
+          </div>
+        </div>
+      `);
+    });
+
+    grid.innerHTML = items.length
+      ? items.join('')
+      : '<div style="grid-column:1/-1;padding:24px;text-align:center;color:var(--text-muted);">검색 결과가 없습니다.</div>';
+
+    grid.querySelectorAll('.chapter-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const chIdx = Number(card.dataset.chIdx);
+        const ch = subj.chapters[chIdx];
+        const chKey = `${subj.id}:${ch.id}`;
+        const savedPos = (state.cursorByChapter && state.cursorByChapter[chKey]) || { questionIdx: 0, sentenceIdx: 0 };
+        openStudy(subj.id, chIdx, savedPos.questionIdx || 0, savedPos.sentenceIdx || 0);
+      });
+    });
+  }
+
+  function renderRecentSessions() {
+    const list = document.getElementById('recentList');
+    const logs = state.recentSessions || [];
+    if (!logs.length) {
+      list.innerHTML = '<div style="color:var(--text-muted);font-size:13px;">아직 학습 기록이 없습니다. 위에서 챕터를 선택해 따라쓰기를 시작해 보세요!</div>';
+      return;
+    }
+    list.innerHTML = logs.slice(0, 8).map(log => `
+      <div class="recent-row">
+        <span><strong>${escapeHtml(log.chapterLabel || '')}</strong> · ${escapeHtml(log.lastQNum || '')}번</span>
+        <span>${log.written || 0}문장 · ${formatDuration(log.durationSeconds || 0)} · ${formatShortDateTime(log.timestampIso)}</span>
+      </div>
+    `).join('');
+  }
+
+  // ==================== STUDY VIEW ====================
+  function currentSubject() { return DATA.subjects[curSubjectIdx]; }
+  function currentChapter() { return currentSubject().chapters[curChapterIdx]; }
+  function currentQuestion() { return currentChapter().questions[curQuestionIdx]; }
+  function currentSentence() { return currentQuestion().sentences[curSentenceIdx]; }
+
+  function openStudy(subjectId, chapterIdx, questionIdx, sentenceIdx) {
+    curSubjectIdx = Math.max(0, DATA.subjects.findIndex(s => s.id === subjectId));
+    const subj = currentSubject();
+    curChapterIdx = Math.max(0, Math.min(chapterIdx, subj.chapters.length - 1));
+    const ch = currentChapter();
+    curQuestionIdx = Math.max(0, Math.min(questionIdx, ch.questions.length - 1));
+    const q = currentQuestion();
+    curSentenceIdx = Math.max(0, Math.min(sentenceIdx, q.sentences.length - 1));
+
+    state.selectedSubjectId = subj.id;
+    saveCursor();
+
+    inStudy = true;
+    peekingMasked = false;
+    sessionSeconds = 0;
+    sessionWritten = 0;
+
+    document.getElementById('homeView').classList.add('hidden');
+    document.getElementById('studyView').classList.remove('hidden');
+
+    populateChapterDropdown();
+    populateQuestionDropdown();
+    renderStudyAll(true);
+
+    clearInterval(sessionTimerId);
+    sessionTimerId = setInterval(() => {
+      if (!inStudy || document.hidden) return;
+      sessionSeconds++;
+      document.getElementById('sessionTimerText').textContent = formatTimer(sessionSeconds);
+    }, 1000);
+
+    document.getElementById('typingInput').focus();
+  }
+
+  function saveCursor() {
+    const subj = currentSubject();
+    const ch = currentChapter();
+    state.cursorBySubject = state.cursorBySubject || {};
+    state.cursorByChapter = state.cursorByChapter || {};
+    state.cursorBySubject[subj.id] = {
+      chapterIdx: curChapterIdx,
+      questionIdx: curQuestionIdx,
+      sentenceIdx: curSentenceIdx,
+    };
+    state.cursorByChapter[`${subj.id}:${ch.id}`] = {
+      questionIdx: curQuestionIdx,
+      sentenceIdx: curSentenceIdx,
+    };
+    saveState();
+  }
+
+  function commitSession() {
+    if (sessionSeconds < 3 && sessionWritten === 0) return;
+    const now = new Date();
+    const today = todayKey(now);
+    state.totalStudySeconds = (state.totalStudySeconds || 0) + sessionSeconds;
+    state.dailyStudySeconds = state.dailyStudySeconds || {};
+    state.dailyStudySeconds[today] = (state.dailyStudySeconds[today] || 0) + sessionSeconds;
+    state.lastStudiedAtIso = now.toISOString();
+
+    const ch = currentChapter();
+    const q = currentQuestion();
+    const log = {
+      timestampIso: now.toISOString(),
+      chapterLabel: `${ch.badge ? '[' + ch.badge + '] ' : ''}${ch.title}`,
+      lastQNum: q.num,
+      written: sessionWritten,
+      durationSeconds: sessionSeconds,
+    };
+    state.recentSessions = [log, ...(state.recentSessions || [])].slice(0, 20);
+    sessionSeconds = 0;
+    sessionWritten = 0;
+    saveState();
+  }
+
+  function exitStudy() {
+    clearTimeout(autoAdvanceTimerId);
+    clearInterval(sessionTimerId);
+    commitSession();
+    inStudy = false;
+    document.getElementById('studyView').classList.add('hidden');
+    document.getElementById('homeView').classList.remove('hidden');
+    renderHome();
+  }
+
+  function populateChapterDropdown() {
+    const subj = currentSubject();
+    const sel = document.getElementById('chapterJumpSelect');
+    sel.innerHTML = subj.chapters.map((ch, idx) => {
+      const label = `${String(idx + 1).padStart(2, '0')}. ${ch.badge ? '[' + ch.badge + '] ' : ''}${ch.title}`;
+      return `<option value="${idx}">${escapeHtml(label)}</option>`;
+    }).join('');
+    sel.value = String(curChapterIdx);
+  }
+
+  function populateQuestionDropdown() {
+    const ch = currentChapter();
+    const sel = document.getElementById('questionJumpSelect');
+    sel.innerHTML = ch.questions.map((q, idx) => {
+      const done = q.sentences.every(s => completedSet.has(s.id));
+      const shortTitle = q.title.length > 36 ? q.title.slice(0, 36) + '…' : q.title;
+      return `<option value="${idx}">${done ? '✓ ' : ''}${escapeHtml(q.num)}번. ${escapeHtml(shortTitle)}</option>`;
+    }).join('');
+    sel.value = String(curQuestionIdx);
+  }
+
+  function renderStudyAll(clearInput) {
+    clearTimeout(autoAdvanceTimerId);
+    const ch = currentChapter();
+    const q = currentQuestion();
+    const s = currentSentence();
+    const inputEl = document.getElementById('typingInput');
+
+    if (clearInput) {
+      inputEl.value = '';
+      peekingMasked = false;
+    }
+
+    // Topbar
+    document.getElementById('chapterJumpSelect').value = String(curChapterIdx);
+    document.getElementById('questionJumpSelect').value = String(curQuestionIdx);
+
+    const typePill = document.getElementById('sentenceTypePill');
+    const ansCount = Math.max(0, q.sentences.length - 1);
+    typePill.textContent = s.isQuestion ? '문제' : `답 ${curSentenceIdx}/${ansCount}`;
+    typePill.className = `sentence-type-pill ${s.isQuestion ? 'is-q' : 'is-a'}`;
+
+    const chStats = countChapterStats(ch);
+    const rem = Math.max(0, chStats.totalS - chStats.doneS);
+    document.getElementById('remainingSentencesText').textContent = `남은 ${rem}문장`;
+    document.getElementById('sessionTimerText').textContent = formatTimer(sessionSeconds);
+
+    const progPct = q.sentences.length ? ((curSentenceIdx + 1) / q.sentences.length) * 100 : 0;
+    document.getElementById('studyProgressFill').style.width = `${progPct}%`;
+
+    // Quick toggles
+    document.getElementById('btnQuickMask').classList.toggle('active', !!state.maskKeyNumbers);
+    document.getElementById('btnToggleExplain').classList.toggle('active', !!state.showExplainPanel);
+    document.getElementById('explainPanel').classList.toggle('hidden', !state.showExplainPanel);
+    document.getElementById('chipFlexible').classList.toggle('active', !!state.flexibleCheck);
+    document.getElementById('chipAutoAdvance').classList.toggle('active', !!state.autoAdvance);
+
+    // Tier 1: Context List
+    document.getElementById('contextHeaderLabel').textContent =
+      `${q.num}번 문항 전체 (총 ${q.sentences.length}줄 · 클릭하여 이동)`;
+
+    const badgesEl = document.getElementById('contextBadges');
+    const badgeHtml = [];
+    if (state.showMnemonic && q.mnemonic) {
+      badgeHtml.push(`<span class="mnemonic-badge">🏷️ ${escapeHtml(q.mnemonic)}</span>`);
+    }
+    if (q.hasImage && q.sourceHref) {
+      badgeHtml.push(`<a class="btn btn-sm" href="${q.sourceHref}" target="_blank" style="padding:2px 8px;font-size:11.5px;">🖼️ 원문 그림 보기</a>`);
+    }
+    if (q.tablesHtml && q.tablesHtml.length) {
+      badgeHtml.push(`<button class="btn btn-sm" id="btnOpenTableHint" style="padding:2px 8px;font-size:11.5px;">📊 표 보기</button>`);
+    }
+    badgesEl.innerHTML = badgeHtml.join('');
+    const btnTbl = document.getElementById('btnOpenTableHint');
+    if (btnTbl) {
+      btnTbl.addEventListener('click', () => {
+        state.showExplainPanel = true;
+        saveState();
+        renderStudyAll(false);
+      });
+    }
+
+    const shouldMask = !!state.maskKeyNumbers && !peekingMasked;
+    const listEl = document.getElementById('sentenceList');
+    const fontScale = state.fontScale || 1.0;
+
+    listEl.innerHTML = q.sentences.map((item, idx) => {
+      const isCur = idx === curSentenceIdx;
+      const isDone = completedSet.has(item.id);
+      const idxText = isDone ? '✓' : (item.isQuestion ? 'Q' : `${idx}.`);
+      const textHtml = shouldMask ? renderMaskedHtml(item.text) : escapeHtml(item.text);
+      const sizePx = ((item.isQuestion ? 14.5 : 13.5) * fontScale).toFixed(1);
+      return `
+        <div class="sentence-row ${isCur ? 'current' : ''} ${isDone ? 'done' : ''}" data-s-idx="${idx}">
+          <span class="sentence-idx">${idxText}</span>
+          <span class="sentence-text" style="font-size:${sizePx}px;">${textHtml}</span>
+        </div>
+      `;
+    }).join('');
+
+    listEl.querySelectorAll('.sentence-row').forEach(row => {
+      row.addEventListener('click', () => {
+        curSentenceIdx = Number(row.dataset.sIdx);
+        saveCursor();
+        renderStudyAll(true);
+        inputEl.focus();
+      });
+    });
+
+    const curRow = listEl.querySelector('.sentence-row.current');
+    if (curRow) {
+      curRow.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
+
+    // Tier 2 & 3 live update
+    renderTargetAndMetrics();
+
+    // Explain Panel content
+    renderExplainPanel(q);
+  }
+
+  function renderTargetAndMetrics() {
+    const q = currentQuestion();
+    const s = currentSentence();
+    const typed = document.getElementById('typingInput').value;
+    const shouldMask = !!state.maskKeyNumbers && !peekingMasked;
+    const hasMasked = !!state.maskKeyNumbers && hasKeyNumbers(s.text);
+    const ansCount = Math.max(0, q.sentences.length - 1);
+
+    document.getElementById('targetLineLabel').textContent = s.isQuestion
+      ? '지금 따라 쓸 문장 · 문제'
+      : `지금 따라 쓸 문장 · 답 ${curSentenceIdx}/${ansCount}`;
+
+    const inlineMnemEl = document.getElementById('targetInlineMnemonic');
+    if (state.showMnemonic && s.mnemonic) {
+      inlineMnemEl.textContent = `🏷️ ${s.mnemonic}`;
+      inlineMnemEl.classList.remove('hidden');
+    } else {
+      inlineMnemEl.classList.add('hidden');
+    }
+
+    const rightHint = document.getElementById('targetRightHint');
+    if (hasMasked) {
+      rightHint.textContent = peekingMasked ? '수치 표시 중 · 클릭하여 가리기' : '핵심 수치 가림 · 클릭/Alt+M 확인';
+      rightHint.classList.add('active');
+    } else {
+      rightHint.textContent = `${curSentenceIdx + 1} / ${q.sentences.length}`;
+      rightHint.classList.remove('active');
+    }
+
+    const targetDisp = document.getElementById('targetDisplay');
+    targetDisp.innerHTML = renderTargetDiffHtml(s.text, typed, shouldMask, !!state.flexibleCheck);
+
+    const metrics = evaluateTyping(s.text, typed, !!state.flexibleCheck);
+    const progEl = document.getElementById('metricProgress');
+    const accEl = document.getElementById('metricAccuracy');
+    const compEl = document.getElementById('metricComplete');
+    const inputEl = document.getElementById('typingInput');
+
+    progEl.textContent = `진행 ${Math.round(metrics.progress * 100)}%`;
+    accEl.textContent = `정확도 ${Math.round(metrics.accuracy * 100)}%`;
+    accEl.className = `metric-pill ${metrics.accuracy >= 0.9 ? 'good' : 'warn'}`;
+    compEl.classList.toggle('hidden', !metrics.isComplete);
+    inputEl.classList.toggle('matched', metrics.isComplete);
+
+    return metrics;
+  }
+
+  function renderExplainPanel(q) {
+    const body = document.getElementById('explainPanelBody');
+    const parts = [];
+    if (q.mnemonic) {
+      parts.push(`<div style="margin-bottom:10px;"><span class="mnemonic-badge">🏷️ ${escapeHtml(q.mnemonic)}</span></div>`);
+    }
+    if (q.tablesHtml && q.tablesHtml.length) {
+      parts.push('<div style="margin-bottom:12px;"><strong>📊 참고 표</strong>' + q.tablesHtml.join('') + '</div>');
+    }
+    if (q.explainHtml) {
+      parts.push(q.explainHtml);
+    } else if (!parts.length) {
+      parts.push('<div style="color:var(--text-muted);">이 문항에는 별도의 초보자 해설이 없습니다.</div>');
+    }
+    if (q.sourceHref) {
+      parts.push(`<div style="margin-top:12px;"><a class="btn btn-sm" href="${q.sourceHref}" target="_blank">📘 원문 해설판에서 보기 →</a></div>`);
+    }
+    body.innerHTML = parts.join('');
+  }
+
+  // ==================== NAVIGATION ====================
+  function goPrevious() {
+    const ch = currentChapter();
+    if (curSentenceIdx > 0) {
+      curSentenceIdx--;
+    } else if (curQuestionIdx > 0) {
+      curQuestionIdx--;
+      curSentenceIdx = currentQuestion().sentences.length - 1;
+    } else if (curChapterIdx > 0) {
+      curChapterIdx--;
+      curQuestionIdx = currentChapter().questions.length - 1;
+      curSentenceIdx = currentQuestion().sentences.length - 1;
+      populateQuestionDropdown();
+    } else {
+      showToast('첫 번째 문장입니다.');
+      return;
+    }
+    saveCursor();
+    renderStudyAll(true);
+    document.getElementById('typingInput').focus();
+  }
+
+  function goNext(markDone) {
+    clearTimeout(autoAdvanceTimerId);
+    const subj = currentSubject();
+    const ch = currentChapter();
+    const q = currentQuestion();
+    const s = currentSentence();
+
+    if (markDone) {
+      completedSet.add(s.id);
+      sessionWritten++;
+      const today = todayKey();
+      state.dailyWrittenCounts = state.dailyWrittenCounts || {};
+      state.dailyWrittenCounts[today] = (state.dailyWrittenCounts[today] || 0) + 1;
+      state.lastStudiedAtIso = new Date().toISOString();
+    }
+
+    let chapterFinished = false;
+    if (curSentenceIdx + 1 < q.sentences.length) {
+      curSentenceIdx++;
+    } else if (curQuestionIdx + 1 < ch.questions.length) {
+      curQuestionIdx++;
+      curSentenceIdx = 0;
+      populateQuestionDropdown();
+    } else {
+      chapterFinished = true;
+    }
+
+    saveCursor();
+
+    if (chapterFinished && markDone) {
+      populateQuestionDropdown();
+      renderStudyAll(true);
+      if (curChapterIdx + 1 < subj.chapters.length) {
+        const nextCh = subj.chapters[curChapterIdx + 1];
+        if (confirm(`🎉 [${ch.badge || ch.title}] 필사를 완료했습니다!\n다음 챕터 [${nextCh.badge || ''} ${nextCh.title}]로 이동할까요?`)) {
+          curChapterIdx++;
+          curQuestionIdx = 0;
+          curSentenceIdx = 0;
+          saveCursor();
+          populateQuestionDropdown();
+          renderStudyAll(true);
+        }
+      } else {
+        showToast('🎉 이 과목의 마지막 문장까지 모두 완료했습니다!');
+      }
+    } else {
+      renderStudyAll(true);
+    }
+
+    document.getElementById('typingInput').focus();
+  }
+
+  // ==================== INPUT & SHORTCUTS ====================
+  const typingInput = document.getElementById('typingInput');
+
+  typingInput.addEventListener('compositionstart', () => {
+    isComposing = true;
+  });
+
+  typingInput.addEventListener('compositionend', () => {
+    isComposing = false;
+    handleTypingUpdate();
+  });
+
+  typingInput.addEventListener('input', () => {
+    handleTypingUpdate();
+  });
+
+  function handleTypingUpdate() {
+    const metrics = renderTargetAndMetrics();
+    clearTimeout(autoAdvanceTimerId);
+    if (state.autoAdvance && metrics.isComplete && !isComposing) {
+      autoAdvanceTimerId = setTimeout(() => {
+        if (!inStudy || isComposing) return;
+        const recheck = evaluateTyping(currentSentence().text, typingInput.value, !!state.flexibleCheck);
+        if (recheck.isComplete) {
+          goNext(true);
+        }
+      }, 400);
+    }
+  }
+
+  typingInput.addEventListener('keydown', (e) => {
+    if (e.isComposing || e.keyCode === 229) return;
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      if (typingInput.value.trim().length > 0) {
+        goNext(true);
+      } else {
+        showToast('문장을 입력하거나 건너뛰기를 눌러 주세요.');
+      }
+    } else if (e.key === 'Escape') {
+      e.preventDefault();
+      typingInput.value = '';
+      renderTargetAndMetrics();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (!inStudy) return;
+    if (!document.getElementById('settingsModal').classList.contains('hidden')) {
+      if (e.key === 'Escape') closeSettings();
+      return;
+    }
+    if (e.altKey && e.key === 'ArrowLeft') {
+      e.preventDefault();
+      goPrevious();
+    } else if (e.altKey && e.key === 'ArrowRight') {
+      e.preventDefault();
+      goNext(false);
+    } else if (e.altKey && (e.key === 'h' || e.key === 'H')) {
+      e.preventDefault();
+      state.showExplainPanel = !state.showExplainPanel;
+      saveState();
+      renderStudyAll(false);
+    } else if (e.altKey && (e.key === 'm' || e.key === 'M')) {
+      e.preventDefault();
+      if (state.maskKeyNumbers) {
+        peekingMasked = !peekingMasked;
+        renderStudyAll(false);
+      } else {
+        state.maskKeyNumbers = true;
+        saveState();
+        renderStudyAll(false);
+      }
+    }
+  });
+
+  // Click target card to peek masked numbers
+  document.getElementById('tierTarget').addEventListener('click', () => {
+    if (!state.maskKeyNumbers) return;
+    peekingMasked = !peekingMasked;
+    renderStudyAll(false);
+    typingInput.focus();
+  });
+
+  // ==================== BUTTON EVENTS ====================
+  document.getElementById('chapterSearch').addEventListener('input', renderChapterGrid);
+  document.getElementById('btnExitStudy').addEventListener('click', exitStudy);
+  document.getElementById('btnPrevLine').addEventListener('click', goPrevious);
+  document.getElementById('btnSkipLine').addEventListener('click', () => goNext(false));
+  document.getElementById('btnCompleteNext').addEventListener('click', () => goNext(true));
+  document.getElementById('btnClearInput').addEventListener('click', () => {
+    typingInput.value = '';
+    renderTargetAndMetrics();
+    typingInput.focus();
+  });
+
+  document.getElementById('chapterJumpSelect').addEventListener('change', (e) => {
+    curChapterIdx = Number(e.target.value);
+    curQuestionIdx = 0;
+    curSentenceIdx = 0;
+    saveCursor();
+    populateQuestionDropdown();
+    renderStudyAll(true);
+    typingInput.focus();
+  });
+
+  document.getElementById('questionJumpSelect').addEventListener('change', (e) => {
+    curQuestionIdx = Number(e.target.value);
+    curSentenceIdx = 0;
+    saveCursor();
+    renderStudyAll(true);
+    typingInput.focus();
+  });
+
+  document.getElementById('btnQuickMask').addEventListener('click', () => {
+    state.maskKeyNumbers = !state.maskKeyNumbers;
+    peekingMasked = false;
+    saveState();
+    renderStudyAll(false);
+    typingInput.focus();
+  });
+
+  document.getElementById('btnToggleExplain').addEventListener('click', () => {
+    state.showExplainPanel = !state.showExplainPanel;
+    saveState();
+    renderStudyAll(false);
+    typingInput.focus();
+  });
+
+  document.getElementById('btnCloseExplain').addEventListener('click', () => {
+    state.showExplainPanel = false;
+    saveState();
+    renderStudyAll(false);
+    typingInput.focus();
+  });
+
+  document.getElementById('chipFlexible').addEventListener('click', () => {
+    state.flexibleCheck = !state.flexibleCheck;
+    saveState();
+    renderStudyAll(false);
+    typingInput.focus();
+  });
+
+  document.getElementById('chipAutoAdvance').addEventListener('click', () => {
+    state.autoAdvance = !state.autoAdvance;
+    saveState();
+    renderStudyAll(false);
+    typingInput.focus();
+  });
+
+  // ==================== SETTINGS MODAL ====================
+  function syncSettingsUI() {
+    document.querySelectorAll('#themeSegmented button').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.themeOpt === state.theme);
+    });
+    document.getElementById('optMaskNumbers').checked = !!state.maskKeyNumbers;
+    document.getElementById('optAutoAdvance').checked = !!state.autoAdvance;
+    document.getElementById('optFlexible').checked = !!state.flexibleCheck;
+    document.getElementById('optShowMnemonic').checked = !!state.showMnemonic;
+    document.getElementById('fontScaleLabel').textContent = `${Math.round((state.fontScale || 1) * 100)}%`;
+
+    const subj = getSubject(state.selectedSubjectId);
+    const nextCycle = ((state.cycleBySubject && state.cycleBySubject[subj.id]) || 1) + 1;
+    document.getElementById('newCycleTitle').textContent = `새 회독 시작 (${subj.title} ${nextCycle}회독)`;
+  }
+
+  function openSettings() {
+    syncSettingsUI();
+    document.getElementById('settingsModal').classList.remove('hidden');
+  }
+
+  function closeSettings() {
+    document.getElementById('settingsModal').classList.add('hidden');
+    if (inStudy) typingInput.focus();
+  }
+
+  document.getElementById('btnHomeSettings').addEventListener('click', openSettings);
+  document.getElementById('btnStudySettings').addEventListener('click', openSettings);
+  document.getElementById('btnCloseSettings').addEventListener('click', closeSettings);
+  document.getElementById('btnSaveCloseSettings').addEventListener('click', closeSettings);
+  document.getElementById('settingsModal').addEventListener('click', (e) => {
+    if (e.target.id === 'settingsModal') closeSettings();
+  });
+
+  document.querySelectorAll('#themeSegmented button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.theme = btn.dataset.themeOpt;
+      saveState();
+      applyThemeAndFont();
+      syncSettingsUI();
+    });
+  });
+
+  document.getElementById('optMaskNumbers').addEventListener('change', (e) => {
+    state.maskKeyNumbers = e.target.checked;
+    peekingMasked = false;
+    saveState();
+    if (inStudy) renderStudyAll(false);
+  });
+
+  document.getElementById('optAutoAdvance').addEventListener('change', (e) => {
+    state.autoAdvance = e.target.checked;
+    saveState();
+    if (inStudy) renderStudyAll(false);
+  });
+
+  document.getElementById('optFlexible').addEventListener('change', (e) => {
+    state.flexibleCheck = e.target.checked;
+    saveState();
+    if (inStudy) renderStudyAll(false);
+  });
+
+  document.getElementById('optShowMnemonic').addEventListener('change', (e) => {
+    state.showMnemonic = e.target.checked;
+    saveState();
+    if (inStudy) renderStudyAll(false);
+  });
+
+  document.getElementById('btnFontDown').addEventListener('click', () => {
+    state.fontScale = Math.max(0.85, Math.round(((state.fontScale || 1) - 0.1) * 100) / 100);
+    saveState();
+    applyThemeAndFont();
+    if (inStudy) renderStudyAll(false);
+  });
+
+  document.getElementById('btnFontUp').addEventListener('click', () => {
+    state.fontScale = Math.min(1.35, Math.round(((state.fontScale || 1) + 0.1) * 100) / 100);
+    saveState();
+    applyThemeAndFont();
+    if (inStudy) renderStudyAll(false);
+  });
+
+  document.getElementById('btnNewCycle').addEventListener('click', () => {
+    const subj = getSubject(state.selectedSubjectId);
+    const nextCycle = ((state.cycleBySubject && state.cycleBySubject[subj.id]) || 1) + 1;
+    if (!confirm(`[${subj.title}] 진도를 초기화하고 ${nextCycle}회독을 시작할까요?\n(누적 학습 시간과 기록은 유지됩니다)`)) return;
+    // Remove only completed sentence IDs belonging to this subject
+    for (const ch of subj.chapters) {
+      for (const q of ch.questions) {
+        for (const s of q.sentences) completedSet.delete(s.id);
+      }
+      if (state.cursorByChapter) delete state.cursorByChapter[`${subj.id}:${ch.id}`];
+    }
+    state.cycleBySubject = state.cycleBySubject || {};
+    state.cycleBySubject[subj.id] = nextCycle;
+    state.cursorBySubject = state.cursorBySubject || {};
+    state.cursorBySubject[subj.id] = { chapterIdx: 0, questionIdx: 0, sentenceIdx: 0 };
+    saveState();
+    syncSettingsUI();
+    if (inStudy) {
+      curChapterIdx = 0;
+      curQuestionIdx = 0;
+      curSentenceIdx = 0;
+      populateQuestionDropdown();
+      renderStudyAll(true);
+    } else {
+      renderHome();
+    }
+    showToast(`${subj.title} ${nextCycle}회독을 시작합니다!`);
+  });
+
+  document.getElementById('btnExportState').addEventListener('click', () => {
+    saveState();
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `fire_study2_backup_${todayKey()}.json`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+    showToast('학습 기록 백업 파일을 저장했습니다.');
+  });
+
+  document.getElementById('btnImportState').addEventListener('click', () => {
+    document.getElementById('importFileInput').click();
+  });
+
+  document.getElementById('importFileInput').addEventListener('change', (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const imported = JSON.parse(String(reader.result));
+        state = Object.assign(defaultState(), imported);
+        completedSet = new Set(state.completedIds || []);
+        saveState();
+        applyThemeAndFont();
+        syncSettingsUI();
+        if (inStudy) renderStudyAll(false);
+        else renderHome();
+        showToast('학습 기록을 복원했습니다.');
+      } catch (_) {
+        showToast('올바른 백업 JSON 파일이 아닙니다.');
+      }
+    };
+    reader.readAsText(file, 'utf-8');
+    e.target.value = '';
+  });
+
+  window.addEventListener('beforeunload', () => {
+    if (inStudy) commitSession();
+  });
+
+  // ==================== INIT ====================
+  applyThemeAndFont();
+  renderHome();
+
+  // Optional URL params: ?subject=nftc&chapter=ch-01
+  const params = new URLSearchParams(location.search);
+  const paramSubj = params.get('subject');
+  const paramCh = params.get('chapter');
+  if (paramSubj && DATA.subjects.some(s => s.id === paramSubj)) {
+    state.selectedSubjectId = paramSubj;
+    saveState();
+    renderHome();
+    if (paramCh) {
+      const subj = getSubject(paramSubj);
+      const chIdx = subj.chapters.findIndex(c => c.id === paramCh);
+      if (chIdx >= 0) {
+        const chKey = `${subj.id}:${subj.chapters[chIdx].id}`;
+        const savedPos = (state.cursorByChapter && state.cursorByChapter[chKey]) || { questionIdx: 0, sentenceIdx: 0 };
+        openStudy(subj.id, chIdx, savedPos.questionIdx || 0, savedPos.sentenceIdx || 0);
+      }
+    }
+  }
+})();
+</script>
+</body>
+</html>
