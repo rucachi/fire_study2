@@ -1689,13 +1689,18 @@
             html += `<span class="ch-rest">${escapeHtml(tc)}</span>`;
           }
         } else {
-          const uc = uChars[ui];
-          const isLastTyped = ui === uChars.length - 1;
-          const ok = nt === normalizeFlexible(uc);
-          ui++;
-          if (ok) {
+          // Consume enough non-skippable user chars to match nt.length (handles multi-char expansions like ㎡->m2)
+          let nu = '';
+          let consumedLast = false;
+          while (ui < uChars.length && nu.length < nt.length) {
+            const piece = normalizeFlexible(uChars[ui]);
+            if (ui === uChars.length - 1) consumedLast = true;
+            ui++;
+            if (piece) nu += piece;
+          }
+          if (nu === nt) {
             html += `<span class="ch-ok">${escapeHtml(tc)}</span>`;
-          } else if (isComposing && isLastTyped) {
+          } else if ((isComposing && consumedLast) || (nu.length < nt.length && nt.startsWith(nu))) {
             html += `<span class="ch-composing">${maskedIndices.has(ti) ? '?' : escapeHtml(tc)}</span>`;
           } else {
             html += `<span class="ch-err">${maskedIndices.has(ti) ? '?' : escapeHtml(tc)}</span>`;
