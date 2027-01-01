@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>2월 기초 문제풀이 | fire_study2</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
+  <link rel="stylesheet" href="./styles.css?v=20270101d">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./index.html">
+      <span class="brand-mark">1차</span>
+      <span>소방 기초 마스터</span>
+    </a>
+    <nav class="topbar-links">
+      <a href="./index.html" class="nav-pill">1월 개념 30강</a>
+      <a href="./practice.html" class="nav-pill is-active">2월 기초 문제풀이</a>
+      <a href="../index.html" class="back-link">← 2차 홈</a>
+    </nav>
+  </header>
+
+  <main class="page-shell">
+    <!-- ==================== 1. 과목·옵션 선택 화면 ==================== -->
+    <section id="practice-setup-view">
+      <div class="welcome-row">
+        <div>
+          <p class="eyebrow">PHASE 2 · 2월 기초 문제풀이 (2,663문항)</p>
+          <h1>과목별 기초 문제은행</h1>
+          <p class="muted">1월 개념 암기를 마친 과목부터 바로 문제를 풀고, 풀이과정을 펼쳐보며 오답을 잡아보세요.</p>
+        </div>
+        <button id="preset-mech-btn" class="button button-primary" type="button">⚡ 2월 기계필기 2과목 모음 (수리학+구조)</button>
+      </div>
+
+      <section class="card practice-setup">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">STUDY DESK</p>
+            <h2>어디부터 풀까요?</h2>
+          </div>
+          <span id="practice-total-pill" class="pill">문항 불러오는 중...</span>
+        </div>
+
+        <div class="practice-controls">
+          <label class="control-box" for="ctrl-mode">출제 범위
+            <select id="ctrl-mode">
+              <option value="unsolved" selected>안 푼 문제 우선</option>
+              <option value="all">전체 문항</option>
+              <option value="wrong">틀린 문제만 집중</option>
+            </select>
+          </label>
+          <label class="control-box" for="ctrl-order">출제 순서
+            <select id="ctrl-order">
+              <option value="sequential">순서대로</option>
+              <option value="random" selected>랜덤 출제</option>
+            </select>
+          </label>
+          <label class="control-box" for="ctrl-count">이번 세션
+            <select id="ctrl-count">
+              <option value="10">10문항</option>
+              <option value="20" selected>20문항</option>
+              <option value="30">30문항</option>
+              <option value="50">50문항</option>
+              <option value="all">전체 문항</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="practice-subjects" class="practice-subject-grid" aria-label="과목 선택"></div>
+
+        <div class="setup-footer">
+          <p id="practice-selection-text" class="muted">위에서 풀고 싶은 과목을 선택해 주세요.</p>
+          <button id="practice-start-btn" class="button button-primary" type="button" disabled>문제 풀기 시작 →</button>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== 2. 문제 풀이 세션 화면 ==================== -->
+    <section id="practice-session-view" hidden aria-live="polite">
+      <div class="practice-toolbar">
+        <button id="session-back-btn" class="button button-quiet" type="button">← 과목 선택</button>
+        <div class="lesson-nav-meta">
+          <span id="session-subject-pill" class="pill">소방수리학</span>
+          <span id="session-position-top" class="muted">1 / 20</span>
+        </div>
+      </div>
+
+      <div class="progress-track practice-progress"><span id="session-progress-bar"></span></div>
+
+      <div class="practice-layout">
+        <article class="card practice-question-card">
+          <div class="question-topline">
+            <span id="q-number" class="pill">1번</span>
+            <span id="q-chapter" class="muted"></span>
+          </div>
+          <div id="q-prompt" class="question-body" style="margin-top: 16px; font-size: 16.5px; font-weight: 700; color: var(--ink);"></div>
+
+          <div id="q-options" class="practice-options" role="radiogroup" aria-label="답안 선택"></div>
+
+          <div id="q-feedback" class="practice-feedback" hidden>
+            <div class="feedback-header">
+              <strong id="q-feedback-title"></strong>
+              <button id="q-toggle-expl" class="button button-quiet button-sm" type="button" hidden>풀이과정 보기</button>
+            </div>
+            <div id="q-feedback-answer" class="feedback-answer"></div>
+            <div id="q-explanation" class="explanation-panel" hidden></div>
+          </div>
+
+          <div class="practice-actions">
+            <button id="q-prev" class="button button-quiet" type="button">이전</button>
+            <button id="q-skip" class="button button-quiet" type="button">건너뛰기</button>
+            <button id="q-next" class="button button-primary" type="button" hidden>다음 문제 →</button>
+          </div>
+        </article>
+
+        <aside class="card practice-rail">
+          <p class="eyebrow">SESSION</p>
+          <strong id="rail-progress-label">진행률 0%</strong>
+          <div class="rail-stat"><span>풀이 완료</span><strong id="rail-answered">0 / 20</strong></div>
+          <div class="rail-stat"><span>현재 정답률</span><strong id="rail-accuracy">—</strong></div>
+          <div class="rail-stat"><span>이번 오답</span><strong id="rail-wrong">0문항</strong></div>
+          <p class="practice-source-note">보기를 클릭(또는 키보드 1~4)하면 바로 채점되고 풀이과정을 볼 수 있어요. 틀린 문제는 자동 저장됩니다.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== 3. 세션 결과 화면 ==================== -->
+    <section id="practice-result-view" class="card practice-result" hidden>
+      <p class="eyebrow">SESSION COMPLETE</p>
+      <h2 id="res-heading">학습 완료!</h2>
+      <p id="res-summary"></p>
+      <div class="practice-result-breakdown">
+        <div class="practice-result-stat"><strong id="res-correct">0</strong><span>맞힌 문항</span></div>
+        <div class="practice-result-stat"><strong id="res-wrong">0</strong><span>틀린 문항</span></div>
+        <div class="practice-result-stat"><strong id="res-rate">0%</strong><span>정답률</span></div>
+      </div>
+      <div class="button-row">
+        <button id="res-retry-wrong" class="button button-danger" type="button" hidden>틀린 문제만 다시 풀기</button>
+        <button id="res-retry-same" class="button button-primary" type="button">같은 조건으로 다시 풀기</button>
+        <button id="res-home" class="button button-quiet" type="button">과목 선택으로</button>
+      </div>
+    </section>
+  </main>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
+  <script type="module" src="./practice.js?v=20270101d"></script>
+</body>
+</html>

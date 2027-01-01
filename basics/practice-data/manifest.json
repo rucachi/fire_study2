@@ -1,0 +1,51 @@
+[
+  {
+    "id": "hydraulics",
+    "name": "소방수리학",
+    "badge": "기계필기 · 관리사 1차",
+    "count": 265,
+    "file": "./practice-data/hydraulics.json"
+  },
+  {
+    "id": "structure",
+    "name": "소방시설 구조원리",
+    "badge": "기계필기 · 관리사 1차 · 실기",
+    "count": 481,
+    "file": "./practice-data/structure.json"
+  },
+  {
+    "id": "chemistry",
+    "name": "약제화학",
+    "badge": "관리사 1차",
+    "count": 124,
+    "file": "./practice-data/chemistry.json"
+  },
+  {
+    "id": "hazmat",
+    "name": "위험물 성상·시설",
+    "badge": "관리사 1차",
+    "count": 513,
+    "file": "./practice-data/hazmat.json"
+  },
+  {
+    "id": "safety",
+    "name": "소방안전관리론",
+    "badge": "관리사 1차",
+    "count": 403,
+    "file": "./practice-data/safety.json"
+  },
+  {
+    "id": "law",
+    "name": "소방관련법령",
+    "badge": "관리사 1차",
+    "count": 442,
+    "file": "./practice-data/law.json"
+  },
+  {
+    "id": "electric",
+    "name": "소방전기 · 경보 (복습)",
+    "badge": "관리사 1차 · 전기 복습",
+    "count": 435,
+    "file": "./practice-data/electric.json"
+  }
+]
