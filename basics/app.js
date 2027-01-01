@@ -101,7 +101,7 @@ let summaryChaptersCache = null;
 async function loadSummaryChapters() {
   if (summaryChaptersCache) return summaryChaptersCache;
   try {
-    const res = await fetch("./summary-data/summary_book.json?v=20270101e");
+    const res = await fetch("./summary-data/summary_book.json?v=20270101f");
     summaryChaptersCache = await res.json();
   } catch {
     summaryChaptersCache = [];

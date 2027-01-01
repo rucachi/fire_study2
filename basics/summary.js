@@ -114,7 +114,7 @@ el.next.addEventListener("click", () => selectChapter(activeIdx + 1));
 
 async function boot() {
   try {
-    const res = await fetch("./summary-data/summary_book.json?v=20270101e");
+    const res = await fetch("./summary-data/summary_book.json?v=20270101f");
     chapters = await res.json();
     const hashId = location.hash ? location.hash.slice(1) : "";
     const foundIdx = hashId ? chapters.findIndex((c) => c.id === hashId) : 0;
