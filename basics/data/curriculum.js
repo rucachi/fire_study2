@@ -1,5 +1,5 @@
-import { HYDRAULICS_LESSONS } from "./hydraulics.js?v=20270101c";
-import { STRUCTURE_LESSONS } from "./structure.js?v=20270101c";
+import { HYDRAULICS_LESSONS } from "./hydraulics.js?v=20270101g";
+import { STRUCTURE_LESSONS } from "./structure.js?v=20270101g";
 import { CHEMISTRY_LESSONS } from "./chemistry.js?v=20270101c";
 import { HAZMAT_LESSONS } from "./hazmat.js?v=20270101c";
 import { SAFETY_LESSONS } from "./safety.js?v=20270101c";

@@ -1,5 +1,5 @@
-import { SUBJECTS, CURRICULUM } from "./data/curriculum.js?v=20270101c";
-import { renderMarkdown } from "./md-renderer.js?v=20270101e";
+import { SUBJECTS, CURRICULUM } from "./data/curriculum.js?v=20270101g";
+import { renderMarkdown, openImageZoom } from "./md-renderer.js?v=20270101e";
 
 const STORAGE_KEY = "fire_study2_basics_v1";
 const CHOICE_LABELS = ["①", "②", "③", "④", "⑤"];
@@ -461,6 +461,27 @@ function renderConceptStep(lesson) {
       tip.className = "tip-box";
       renderRichText(tip, `💡 **실전 암기 팁:** ${sec.tip}`);
       body.append(tip);
+    }
+
+    if (Array.isArray(sec.images) && sec.images.length) {
+      for (const im of sec.images) {
+        const fig = document.createElement("figure");
+        fig.className = "summary-figure";
+        const img = document.createElement("img");
+        img.src = im.src;
+        img.alt = im.caption || "요약집 도면";
+        img.loading = "lazy";
+        img.className = "summary-figure-img";
+        img.title = "클릭하여 크게 확대 보기";
+        img.addEventListener("click", () => openImageZoom(im.src, im.caption));
+        fig.append(img);
+        if (im.caption) {
+          const cap = document.createElement("figcaption");
+          cap.textContent = `${im.caption} (클릭 시 확대)`;
+          fig.append(cap);
+        }
+        body.append(fig);
+      }
     }
 
     card.append(body);
