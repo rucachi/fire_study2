@@ -1,4 +1,5 @@
 import { SUBJECTS, CURRICULUM } from "./data/curriculum.js?v=20270101c";
+import { renderMarkdown } from "./md-renderer.js?v=20270101e";
 
 const STORAGE_KEY = "fire_study2_basics_v1";
 const CHOICE_LABELS = ["①", "②", "③", "④", "⑤"];
@@ -37,6 +38,10 @@ const el = {
   stepConcept: document.querySelector("#step-concept"),
   stepTable: document.querySelector("#step-table"),
   stepQuiz: document.querySelector("#step-quiz"),
+  stepSummary: document.querySelector("#step-summary"),
+  stepTabSummary: document.querySelector("#step-tab-summary"),
+  lessonSummaryChapters: document.querySelector("#lesson-summary-chapters"),
+  summaryGotoQuizBtn: document.querySelector("#summary-goto-quiz-btn"),
 
   conceptContent: document.querySelector("#concept-content"),
   gotoTableBtn: document.querySelector("#goto-table-btn"),
@@ -91,6 +96,18 @@ let activeSubject = "all";
 let currentLesson = null;
 let blindMode = false;
 let quizState = null;
+let summaryChaptersCache = null;
+
+async function loadSummaryChapters() {
+  if (summaryChaptersCache) return summaryChaptersCache;
+  try {
+    const res = await fetch("./summary-data/summary_book.json?v=20270101e");
+    summaryChaptersCache = await res.json();
+  } catch {
+    summaryChaptersCache = [];
+  }
+  return summaryChaptersCache;
+}
 
 function loadStore() {
   try {
@@ -326,6 +343,7 @@ function openLesson(lessonId, initialStep = "concept") {
   renderConceptStep(lesson);
   renderTableStep(lesson);
   initQuiz(lesson.quizzes);
+  renderLessonSummaryStep(lesson);
   switchStep(initialStep);
 
   history.replaceState(null, "", `#${lesson.id}`);
@@ -345,6 +363,48 @@ function switchStep(stepName) {
   el.stepConcept.hidden = stepName !== "concept";
   el.stepTable.hidden = stepName !== "table";
   el.stepQuiz.hidden = stepName !== "quiz";
+  if (el.stepSummary) el.stepSummary.hidden = stepName !== "summary";
+}
+
+async function renderLessonSummaryStep(lesson) {
+  if (!el.stepTabSummary || !el.lessonSummaryChapters) return;
+  el.stepTabSummary.hidden = true;
+  el.lessonSummaryChapters.replaceChildren();
+
+  const chapters = await loadSummaryChapters();
+  const matched = chapters.filter((ch) => Array.isArray(ch.lessonIds) && ch.lessonIds.includes(lesson.id));
+  if (!matched.length) return;
+
+  const imgSum = matched.reduce((s, c) => s + (c.imageCount || 0), 0);
+  el.stepTabSummary.hidden = false;
+  el.stepTabSummary.textContent = imgSum > 0
+    ? `4. 요약집 원문·도면 (${imgSum}장)`
+    : "4. 요약집 원문 전체";
+
+  for (const ch of matched) {
+    const card = document.createElement("article");
+    card.className = "card summary-article";
+    const head = document.createElement("div");
+    head.className = "summary-article-head";
+    const left = document.createElement("div");
+    const eyebrow = document.createElement("p");
+    eyebrow.className = "eyebrow";
+    eyebrow.textContent = `요약집 원문 · ${ch.part}`;
+    const h2 = document.createElement("h2");
+    h2.textContent = ch.title;
+    left.append(eyebrow, h2);
+    const pill = document.createElement("span");
+    pill.className = "pill";
+    pill.textContent = ch.imageCount > 0 ? `도면 ${ch.imageCount}장` : "핵심 정리";
+    head.append(left, pill);
+
+    const body = document.createElement("div");
+    body.className = "summary-md-body";
+    renderMarkdown(body, ch.markdown);
+
+    card.append(head, body);
+    el.lessonSummaryChapters.append(card);
+  }
 }
 
 function renderConceptStep(lesson) {
@@ -682,6 +742,12 @@ el.gotoQuizBtn.addEventListener("click", () => {
   switchStep("quiz");
   window.scrollTo({ top: 0, behavior: "smooth" });
 });
+if (el.summaryGotoQuizBtn) {
+  el.summaryGotoQuizBtn.addEventListener("click", () => {
+    switchStep("quiz");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+}
 
 el.blindToggleBtn.addEventListener("click", () => {
   blindMode = !blindMode;
