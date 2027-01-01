@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>소방 1일 1강 기초 개념 마스터 | fire_study2</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
+  <link rel="stylesheet" href="./styles.css?v=20270101c">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./index.html" id="brand-home">
+      <span class="brand-mark">1차</span>
+      <span>소방 기초 30강</span>
+    </a>
+    <nav class="topbar-links">
+      <a href="../index.html" class="back-link">← 2차 학습 홈</a>
+    </nav>
+  </header>
+
+  <main class="page-shell">
+    <!-- ==================== 1. 대시보드 (30강 목록) ==================== -->
+    <section id="view-home">
+      <div class="welcome-row">
+        <div>
+          <p class="eyebrow">1월 기초 개념 집중 암기 · 30일 완성</p>
+          <h1>소방시설관리사 1차 · 기계기사 기초</h1>
+          <p class="muted">쉬운 설명 → 핵심 암기표(가리기) → 확인 퀴즈·풀이과정 순서로 하루 1강씩 뼈대를 잡습니다.</p>
+        </div>
+        <div class="dday-group" id="dday-group"></div>
+      </div>
+
+      <section class="summary-grid">
+        <article class="card progress-card">
+          <div class="card-heading">
+            <div>
+              <p class="eyebrow">OVERALL PROGRESS</p>
+              <h2>전체 개념 암기 진도</h2>
+            </div>
+            <strong id="home-progress-pct">0%</strong>
+          </div>
+          <div class="progress-track"><span id="home-progress-bar"></span></div>
+          <p class="muted" id="home-progress-text">완료 0강 / 공개 6강 (전체 30강 커리큘럼)</p>
+        </article>
+
+        <article class="card stat-card">
+          <p class="eyebrow">QUIZ ACCURACY</p>
+          <div class="big-stat">
+            <strong id="home-accuracy">—</strong>
+            <span>평균 정답률</span>
+          </div>
+          <p class="muted" id="home-quiz-count">아직 푼 퀴즈가 없어요</p>
+        </article>
+
+        <article class="card next-card">
+          <p class="eyebrow">TODAY'S LESSON</p>
+          <h2 id="home-next-title">Day 1. 단위 환산 &amp; 압력·수두</h2>
+          <p class="muted" id="home-next-desc">소방수리학 1강부터 가볍게 시작해 보세요.</p>
+          <button id="home-next-btn" class="button button-primary" type="button">오늘의 강의 시작 →</button>
+        </article>
+      </section>
+
+      <section class="curriculum-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">CURRICULUM</p>
+            <h2>과목별 30강 커리큘럼</h2>
+          </div>
+          <span class="pill" id="curriculum-count-pill">총 30강</span>
+        </div>
+
+        <div class="subject-tabs" id="subject-tabs" role="tablist" aria-label="과목 필터"></div>
+        <div class="lesson-grid" id="lesson-grid"></div>
+      </section>
+    </section>
+
+    <!-- ==================== 2. 강의 학습 화면 ==================== -->
+    <section id="view-lesson" hidden>
+      <div class="practice-toolbar">
+        <button id="lesson-back-btn" class="button button-quiet" type="button">← 30강 목록</button>
+        <div class="lesson-nav-meta">
+          <span class="pill" id="lesson-badge">Day 1</span>
+          <span class="muted" id="lesson-subject-label">소방수리학</span>
+        </div>
+      </div>
+
+      <header class="lesson-hero card">
+        <div class="lesson-hero-top">
+          <div>
+            <p class="eyebrow" id="lesson-exam-tags">기계필기 · 관리사 1차 공통</p>
+            <h1 id="lesson-title"></h1>
+            <p class="muted" id="lesson-subtitle"></p>
+          </div>
+          <button id="lesson-complete-toggle" class="button button-quiet" type="button">완료 체크</button>
+        </div>
+
+        <div class="step-tabs" role="tablist" aria-label="학습 단계">
+          <button class="step-tab is-active" type="button" data-step="concept">1. 쉬운 개념 설명</button>
+          <button class="step-tab" type="button" data-step="table">2. 핵심 암기표</button>
+          <button class="step-tab" type="button" data-step="quiz">3. 확인 퀴즈</button>
+        </div>
+      </header>
+
+      <!-- Step 1: 쉬운 개념 설명 -->
+      <div id="step-concept" class="step-panel">
+        <div id="concept-content" class="concept-stack"></div>
+        <div class="step-footer">
+          <button class="button button-primary" type="button" id="goto-table-btn">2단계: 핵심 암기표로 이동 →</button>
+        </div>
+      </div>
+
+      <!-- Step 2: 핵심 암기표 (블라인드 암기 모드) -->
+      <div id="step-table" class="step-panel" hidden>
+        <article class="card table-card">
+          <div class="table-toolbar">
+            <div>
+              <p class="eyebrow">MEMORIZATION TABLE</p>
+              <h2>핵심 암기표</h2>
+              <p class="muted">가리기 모드를 켜고 가려진 칸을 터치하며 스스로 떠올려 보세요.</p>
+            </div>
+            <div class="button-row">
+              <button id="blind-toggle-btn" class="button button-primary" type="button">🙈 핵심 가리기 모드</button>
+              <button id="blind-reveal-all-btn" class="button button-quiet" type="button" hidden>👀 모두 보이기</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="memo-table" id="memo-table">
+              <thead>
+                <tr>
+                  <th>항목</th>
+                  <th>핵심 공식 / 암기 값</th>
+                  <th>실전 감각 · 포인트</th>
+                </tr>
+              </thead>
+              <tbody id="memo-table-body"></tbody>
+            </table>
+          </div>
+        </article>
+        <div class="step-footer">
+          <button class="button button-quiet" type="button" id="back-concept-btn">← 개념 설명</button>
+          <button class="button button-primary" type="button" id="goto-quiz-btn">3단계: 확인 퀴즈 풀기 →</button>
+        </div>
+      </div>
+
+      <!-- Step 3: 확인 퀴즈 (study_web 문제·정답·풀이과정 UI) -->
+      <div id="step-quiz" class="step-panel" hidden>
+        <div id="quiz-session">
+          <div class="progress-track practice-progress"><span id="quiz-progress-bar"></span></div>
+          <div class="practice-layout">
+            <article class="card practice-question-card">
+              <div class="question-topline">
+                <span id="quiz-number" class="pill">1번</span>
+                <span id="quiz-type-badge" class="muted">객관식</span>
+              </div>
+              <h2 id="quiz-title"></h2>
+              <div id="quiz-prompt" class="question-body"></div>
+
+              <!-- 객관식 보기 -->
+              <div id="quiz-options" class="practice-options" role="radiogroup" aria-label="답안 선택"></div>
+
+              <!-- 단답/계산형 입력 메모 -->
+              <div id="quiz-short-wrap" class="short-answer-wrap" hidden>
+                <label for="quiz-short-input">내 답안 메모 (선택)</label>
+                <textarea id="quiz-short-input" class="short-answer-input" rows="2" placeholder="머릿속으로 계산하거나 간단히 적어본 뒤 아래 버튼으로 정답과 풀이과정을 확인해 보세요."></textarea>
+              </div>
+
+              <!-- 정답 & 풀이과정 피드백 박스 -->
+              <div id="quiz-feedback" class="practice-feedback" hidden>
+                <div class="feedback-header">
+                  <strong id="quiz-feedback-title"></strong>
+                  <button id="quiz-toggle-explanation" class="button button-quiet button-sm" type="button" hidden>풀이과정 보기</button>
+                </div>
+                <div id="quiz-feedback-answer" class="feedback-answer"></div>
+                <div id="quiz-explanation" class="explanation-panel" hidden></div>
+              </div>
+
+              <!-- 하단 액션 버튼 -->
+              <div class="practice-actions">
+                <button id="quiz-submit" class="button button-primary" type="button" hidden>정답·풀이과정 보기</button>
+                <div id="quiz-self-check" class="button-row" hidden>
+                  <button id="quiz-mark-correct" class="button button-success" type="button">맞았어요</button>
+                  <button id="quiz-mark-wrong" class="button button-danger" type="button">틀렸어요</button>
+                </div>
+                <button id="quiz-prev" class="button button-quiet" type="button">이전</button>
+                <button id="quiz-skip" class="button button-quiet" type="button">건너뛰기</button>
+                <button id="quiz-next" class="button button-primary" type="button" hidden>다음 문제 →</button>
+              </div>
+            </article>
+
+            <aside class="card practice-rail">
+              <p class="eyebrow">QUIZ SESSION</p>
+              <strong id="quiz-progress-label">진행률 0%</strong>
+              <div class="rail-stat"><span>현재 문항</span><strong id="quiz-position">1 / 4</strong></div>
+              <div class="rail-stat"><span>풀이 완료</span><strong id="quiz-answered">0 / 4</strong></div>
+              <div class="rail-stat"><span>현재 정답률</span><strong id="quiz-accuracy">—</strong></div>
+              <p id="quiz-source-note" class="practice-source-note">보기를 클릭하면 바로 채점되고, 풀이과정을 펼쳐볼 수 있어요.</p>
+              <div class="rail-actions">
+                <button id="quiz-restart-btn" class="button button-quiet button-sm" type="button">처음부터 다시</button>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- 퀴즈 완료 결과 카드 -->
+        <section id="quiz-result" class="card practice-result" hidden>
+          <p class="eyebrow">LESSON QUIZ COMPLETE</p>
+          <h2 id="quiz-result-heading">퀴즈 완료!</h2>
+          <p id="quiz-result-summary"></p>
+          <div class="practice-result-breakdown">
+            <div class="practice-result-stat">
+              <strong id="res-correct">0</strong>
+              <span>맞힌 문항</span>
+            </div>
+            <div class="practice-result-stat">
+              <strong id="res-wrong">0</strong>
+              <span>틀린 문항</span>
+            </div>
+            <div class="practice-result-stat">
+              <strong id="res-rate">0%</strong>
+              <span>정답률</span>
+            </div>
+          </div>
+          <div class="button-row">
+            <button id="quiz-retry-wrong" class="button button-danger" type="button" hidden>틀린 문제만 다시 풀기</button>
+            <button id="quiz-retry-all" class="button button-quiet" type="button">전체 다시 풀기</button>
+            <button id="quiz-next-lesson" class="button button-primary" type="button">다음 강의로 →</button>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
+  <script type="module" src="./app.js?v=20270101c"></script>
+</body>
+</html>
